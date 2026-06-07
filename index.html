@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bradley's Pokémon Page 🔥🐵💧</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #1a0800 0%, #3d1400 50%, #5c2000 100%);
+      color: #e0e0e0;
+      min-height: 100vh;
+    }
+    .hero {
+      text-align: center;
+      padding: 40px 20px;
+      background: linear-gradient(180deg, rgba(0,0,0,0.6) 0%, transparent 100%);
+    }
+    h1 {
+      font-size: 3rem;
+      color: #ff6622;
+      text-shadow: 0 0 20px #ff6622, 0 0 40px #ff662255;
+      margin-bottom: 10px;
+      letter-spacing: 2px;
+    }
+    .subtitle {
+      font-size: 1.3rem;
+      color: #ffaa66;
+      margin-bottom: 10px;
+    }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    .pokemon-card {
+      background: rgba(255,255,255,0.05);
+      border: 2px solid #ff662244;
+      border-radius: 20px;
+      padding: 30px;
+      margin: 30px 0;
+      text-align: center;
+    }
+    .pokemon-card img {
+      width: 280px;
+      height: 280px;
+      object-fit: contain;
+      filter: drop-shadow(0 0 20px rgba(255, 102, 34, 0.5));
+      transition: transform 0.3s;
+    }
+    .pokemon-card img:hover {
+      transform: scale(1.1) rotate(-3deg);
+    }
+    .pokemon-name {
+      font-size: 2.5rem;
+      color: #ff6622;
+      margin-top: 15px;
+      text-shadow: 0 0 10px #ff662255;
+    }
+    .pokemon-type {
+      display: inline-block;
+      padding: 8px 24px;
+      border-radius: 20px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      margin-top: 10px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+    }
+    .type-fire-fighting {
+      background: linear-gradient(135deg, #ff6622, #cc3300);
+      color: #fff;
+    }
+    .type-water-ground {
+      background: linear-gradient(135deg, #6699ff, #996633);
+      color: #fff;
+    }
+    .stats {
+      background: rgba(255, 102, 34, 0.05);
+      border: 2px solid #ff662244;
+      border-radius: 16px;
+      padding: 30px;
+      margin: 30px 0;
+    }
+    .stats h2 {
+      color: #ff6622;
+      font-size: 1.8rem;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    .stat-bar-container {
+      margin: 12px 0;
+    }
+    .stat-label {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 5px;
+      font-size: 1rem;
+    }
+    .stat-name { color: #ffaa66; font-weight: bold; }
+    .stat-value { color: #ff6622; }
+    .stat-bar {
+      height: 12px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .stat-fill {
+      height: 100%;
+      border-radius: 6px;
+      transition: width 1s ease;
+    }
+    .fill-fire {
+      background: linear-gradient(90deg, #cc3300, #ff6622);
+    }
+    .fill-water {
+      background: linear-gradient(90deg, #3366cc, #6699ff);
+    }
+    .facts {
+      background: rgba(255, 102, 34, 0.05);
+      border: 2px solid #ff662244;
+      border-radius: 16px;
+      padding: 30px;
+      margin: 30px 0;
+    }
+    .facts h2 {
+      color: #ff6622;
+      font-size: 1.8rem;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    .facts ul {
+      list-style: none;
+      padding: 0;
+    }
+    .facts li {
+      padding: 12px 15px;
+      margin: 8px 0;
+      background: rgba(255,255,255,0.03);
+      border-left: 4px solid #ff6622;
+      border-radius: 0 8px 8px 0;
+      font-size: 1.05rem;
+      line-height: 1.5;
+    }
+    .facts li::before {
+      content: "🔥 ";
+    }
+    .evolutions {
+      text-align: center;
+      margin: 30px 0;
+      padding: 30px;
+      background: rgba(255, 102, 34, 0.05);
+      border: 2px solid #ff662244;
+      border-radius: 16px;
+    }
+    .evolutions h2 {
+      color: #ff6622;
+      font-size: 1.8rem;
+      margin-bottom: 20px;
+    }
+    .evo-chain {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .evo-item {
+      text-align: center;
+    }
+    .evo-item img {
+      width: 130px;
+      height: 130px;
+      object-fit: contain;
+      transition: transform 0.3s;
+    }
+    .evo-item img:hover {
+      transform: scale(1.15);
+    }
+    .evo-item p {
+      margin-top: 8px;
+      font-weight: bold;
+    }
+    .evo-arrow {
+      font-size: 2rem;
+      color: #ff6622;
+    }
+    .section-divider {
+      margin-top: 60px;
+      border-top: 3px solid #6699ff44;
+      padding-top: 40px;
+    }
+    .footer {
+      text-align: center;
+      padding: 20px;
+      color: #665544;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="hero">
+    <h1>🔥🐵 INFERNAPE 🐵🔥</h1>
+    <p class="subtitle">Bradley's Pokémon Page</p>
+  </div>
+
+  <div class="container">
+
+    <div class="pokemon-card">
+      <img src="images/bradley-pokemon.jpg" alt="Bradley with Infernape and Gastrodon" style="width: 350px; height: auto; border-radius: 16px; border: 3px solid #ff6622; filter: none;">
+      <p style="margin-top: 12px; color: #ffaa66; font-size: 1.2rem; font-style: italic;">Bradley & his Pokémon! 🔥💧</p>
+    </div>
+
+    <div class="pokemon-card">
+      <img src="images/infernape-official.png" alt="Infernape Official Artwork">
+      <div class="pokemon-name">Infernape</div>
+      <div class="pokemon-type type-fire-fighting">🔥 Fire / 🥊 Fighting</div>
+      <p style="margin-top: 15px; color: #ffaa66; font-size: 1.1rem;">
+        #392 — The Flame Pokémon
+      </p>
+    </div>
+
+    <div class="stats">
+      <h2>📊 Infernape's Stats</h2>
+      <div class="stat-bar-container">
+        <div class="stat-label"><span class="stat-name">HP</span><span class="stat-value">76</span></div>
+        <div class="stat-bar"><div class="stat-fill fill-fire" style="width: 49%"></div></div>
+      </div>
+      <div class="stat-bar-container">
+        <div class="stat-label"><span class="stat-name">Attack</span><span class="stat-value">104</span></div>
+        <div class="stat-bar"><div class="stat-fill fill-fire" style="width: 67%"></div></div>
+      </div>
+      <div class="stat-bar-container">
+        <div class="stat-label"><span class="stat-name">Defense</span><span class="stat-value">71</span></div>
+        <div class="stat-bar"><div class="stat-fill fill-fire" style="width: 46%"></div></div>
+      </div>
+      <div class="stat-bar-container">
+        <div class="stat-label"><span class="stat-name">Sp. Attack</span><span class="stat-value">104</span></div>
+        <div class="stat-bar"><div class="stat-fill fill-fire" style="width: 67%"></div></div>
+      </div>
+      <div class="stat-bar-container">
+        <div class="stat-label"><span class="stat-name">Sp. Defense</span><span class="stat-value">71</span></div>
+        <div class="stat-bar"><div class="stat-fill fill-fire" style="width: 46%"></div></div>
+      </div>
+      <div class="stat-bar-container">
+        <div class="stat-label"><span class="stat-name">Speed</span><span class="stat-value">108</span></div>
+        <div class="stat-bar"><div class="stat-fill fill-fire" style="width: 70%"></div></div>
+      </div>
+      <div class="stat-bar-container">
+        <div class="stat-label"><span class="stat-name">Total</span><span class="stat-value">534</span></div>
+        <div class="stat-bar"><div class="stat-fill fill-fire" style="width: 59%"></div></div>
+      </div>
+    </div>
+
+    <div class="facts">
+      <h2>⚡ Awesome Infernape Facts ⚡</h2>
+      <ul>
+        <li>Infernape is based on Sun Wukong (the Monkey King) from the Chinese legend Journey to the West!</li>
+        <li>The flame on its head never goes out — it's fueled by its blazing fighting spirit</li>
+        <li>It uses a unique fighting style that combines all four of its limbs with incredible speed</li>
+        <li>Ash's Infernape in the anime is one of his strongest Pokémon — it overcame its abusive former trainer Paul</li>
+        <li>Its hidden ability is Iron Fist, which powers up all punching moves by 20%</li>
+        <li>Infernape is the final evolution of Chimchar, the Fire-type starter from Pokémon Diamond & Pearl (Gen IV)</li>
+        <li>It can launch itself using its flames like a rocket, striking opponents from unexpected angles</li>
+        <li>At 104 Attack AND 104 Sp. Attack, Infernape is a true mixed attacker — it can hit hard from both sides</li>
+        <li>Its Speed stat of 108 makes it one of the fastest fully-evolved starters in the entire series</li>
+        <li>Infernape learns Close Combat, Flare Blitz, Mach Punch, and Thunder Punch — a devastating moveset!</li>
+      </ul>
+    </div>
+
+    <div class="evolutions">
+      <h2>🔄 Evolution Chain</h2>
+      <div class="evo-chain">
+        <div class="evo-item">
+          <img src="images/chimchar.png" alt="Chimchar" style="filter: drop-shadow(0 0 10px rgba(255, 102, 34, 0.3));">
+          <p style="color: #ffaa66;">Chimchar</p>
+          <p style="color: #666; font-size: 0.85rem;">Lv. 1</p>
+        </div>
+        <div class="evo-arrow">→</div>
+        <div class="evo-item">
+          <img src="images/monferno.png" alt="Monferno" style="filter: drop-shadow(0 0 10px rgba(255, 102, 34, 0.3));">
+          <p style="color: #ffaa66;">Monferno</p>
+          <p style="color: #666; font-size: 0.85rem;">Lv. 14</p>
+        </div>
+        <div class="evo-arrow">→</div>
+        <div class="evo-item">
+          <img src="images/infernape-official.png" alt="Infernape" style="filter: drop-shadow(0 0 10px rgba(255, 102, 34, 0.3));">
+          <p style="color: #ffaa66;">Infernape</p>
+          <p style="color: #666; font-size: 0.85rem;">Lv. 36</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Second Favorite: Gastrodon -->
+    <div class="section-divider">
+      <h2 style="text-align: center; font-size: 2.2rem; color: #6699ff; text-shadow: 0 0 15px #6699ff55; margin-bottom: 10px;">💧 Second Favorite Pokémon! 💧</h2>
+    </div>
+
+    <div class="pokemon-card" style="border-color: #6699ff44;">
+      <img src="images/gastrodon-official.png" alt="Gastrodon Official Artwork" style="filter: drop-shadow(0 0 20px rgba(102, 153, 255, 0.5));">
+      <div class="pokemon-name" style="color: #6699ff;">Gastrodon</div>
+      <div class="pokemon-type type-water-ground">💧 Water / 🏔️ Ground</div>
+      <p style="margin-top: 15px; color: #99bbff; font-size: 1.1rem;">
+        #423 — The Sea Slug Pokémon
+      </p>
+    </div>
+
+    <div class="stats" style="border-color: #6699ff44;">
+      <h2 style="color: #6699ff;">📊 Gastrodon's Stats</h2>
+      <div class="stat-bar-container">
+        <div class="stat-label"><span class="stat-name">HP</span><span class="stat-value">111</span></div>
+        <div class="stat-bar"><div class="stat-fill fill-water" style="width: 72%"></div></div>
+      </div>
+      <div class="stat-bar-container">
+        <div class="stat-label"><span class="stat-name">Attack</span><span class="stat-value">83</span></div>
+        <div class="stat-bar"><div class="stat-fill fill-water" style="width: 54%"></div></div>
+      </div>
+      <div class="stat-bar-container">
+        <div class="stat-label"><span class="stat-name">Defense</span><span class="stat-value">68</span></div>
+        <div class="stat-bar"><div class="stat-fill fill-water" style="width: 44%"></div></div>
+      </div>
+      <div class="stat-bar-container">
+        <div class="stat-label"><span class="stat-name">Sp. Attack</span><span class="stat-value">92</span></div>
+        <div class="stat-bar"><div class="stat-fill fill-water" style="width: 60%"></div></div>
+      </div>
+      <div class="stat-bar-container">
+        <div class="stat-label"><span class="stat-name">Sp. Defense</span><span class="stat-value">82</span></div>
+        <div class="stat-bar"><div class="stat-fill fill-water" style="width: 53%"></div></div>
+      </div>
+      <div class="stat-bar-container">
+        <div class="stat-label"><span class="stat-name">Speed</span><span class="stat-value">39</span></div>
+        <div class="stat-bar"><div class="stat-fill fill-water" style="width: 25%"></div></div>
+      </div>
+      <div class="stat-bar-container">
+        <div class="stat-label"><span class="stat-name">Total</span><span class="stat-value">475</span></div>
+        <div class="stat-bar"><div class="stat-fill fill-water" style="width: 53%"></div></div>
+      </div>
+    </div>
+
+    <div class="facts" style="border-color: #6699ff44;">
+      <h2 style="color: #6699ff;">✨ Awesome Gastrodon Facts ✨</h2>
+      <ul>
+        <li style="border-left-color: #6699ff;">Gastrodon comes in two forms — West Sea (pink/brown) and East Sea (blue/green) depending on which side of Mt. Coronet it lives!</li>
+        <li style="border-left-color: #6699ff;">Its body is incredibly squishy and can regenerate — if part of it gets broken off, it grows right back!</li>
+        <li style="border-left-color: #6699ff;">Gastrodon's Water/Ground typing gives it only ONE weakness: Grass (4x) — it's immune to Electric!</li>
+        <li style="border-left-color: #6699ff;">Its ability Storm Drain redirects all Water-type moves to itself AND boosts its Sp. Attack — making it an amazing teammate</li>
+        <li style="border-left-color: #6699ff;">Gastrodon is a competitive powerhouse — it's been a staple in VGC (Video Game Championships) for years</li>
+        <li style="border-left-color: #6699ff;">It's based on a real-life nudibranch (sea slug), which are some of the most colorful creatures in the ocean</li>
+        <li style="border-left-color: #6699ff;">Gastrodon was introduced in Generation IV (Diamond & Pearl) — same gen as Infernape!</li>
+        <li style="border-left-color: #6699ff;">It lives in shallow tidal pools and its flat body helps it blend in with the ocean floor</li>
+        <li style="border-left-color: #6699ff;">Its massive 111 HP stat makes it incredibly tanky — it can soak up hits all day long</li>
+        <li style="border-left-color: #6699ff;">In ancient Sinnoh, Gastrodon apparently had a much larger shell — fossils prove it evolved over time!</li>
+      </ul>
+    </div>
+
+    <div class="evolutions" style="border-color: #6699ff44;">
+      <h2 style="color: #6699ff;">🔄 Evolution Chain</h2>
+      <div class="evo-chain">
+        <div class="evo-item">
+          <img src="images/shellos.png" alt="Shellos" style="filter: drop-shadow(0 0 10px rgba(102, 153, 255, 0.3));">
+          <p style="color: #99bbff;">Shellos</p>
+          <p style="color: #666; font-size: 0.85rem;">Lv. 1</p>
+        </div>
+        <div class="evo-arrow" style="color: #6699ff;">→</div>
+        <div class="evo-item">
+          <img src="images/gastrodon-official.png" alt="Gastrodon" style="filter: drop-shadow(0 0 10px rgba(102, 153, 255, 0.3));">
+          <p style="color: #99bbff;">Gastrodon</p>
+          <p style="color: #666; font-size: 0.85rem;">Lv. 30</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <p>Bradley's Pokémon Page 🔥💧 | Gotta Catch 'Em All!</p>
+    </div>
+  </div>
+</body>
+</html>
